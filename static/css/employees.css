@@ -1,0 +1,45 @@
+.team {
+    padding: 60px 0;
+    background-color: #f5f5f5;
+  }
+  
+  .team .item {
+    background-color: #fff;
+    margin-bottom: 30px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .team .item .img img {
+    width: 100%;
+    border-radius: 50%;
+    margin-bottom: 20px;
+  }
+  
+  .team .item h6 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  
+  .team .item p {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 20px;
+  }
+  
+  .team .item .social a {
+    color: #333;
+    font-size: 20px;
+    margin-right: 10px;
+  }
+  
+  .team .item p.email {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  
+  .team .item .social a:hover {
+    color: #3498db;
+  }
+  

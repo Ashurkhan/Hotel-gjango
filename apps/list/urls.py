@@ -9,6 +9,7 @@ from .views import (
     room_comment,
     delete_comment,
     employees,
+    answer_comment
 )
 
 
@@ -21,6 +22,7 @@ urlpatterns=[
     path("room/comment/<int:room_pk>", room_comment, name="room_comment"),
     path("room/comments/delete/<int:comment_pk>", delete_comment, name="delete_comment"),
     path("employees",employees,name="employees"),
-]
+    path("answer/comment/<int:comment_id>",answer_comment,name="answer_comment")
+]   
 
 

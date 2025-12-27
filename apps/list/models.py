@@ -59,7 +59,7 @@ class Rooms(models.Model):
     
     @property
     def rating_room(self):
-        comments = self.comments.all()
+        comments = self.comments.exclude(rating=None)
         
         if comments:
             rating_sum = sum(comment.rating for comment in comments)
@@ -104,7 +104,7 @@ class Booking(models.Model):
 
 class CommentRoom(models.Model):
     author=models.ForeignKey(User, related_name="room_commnets", on_delete=models.CASCADE)
-    room=models.ForeignKey(Rooms, on_delete=models.CASCADE, related_name="comments")
+    room_id=models.ForeignKey(Rooms, on_delete=models.CASCADE, related_name="comments")
     text=models.TextField()
     created_at=models.DateTimeField(auto_now_add=True)
     parent=models.ForeignKey("self", on_delete=models.CASCADE, related_name="sybcommnets", null=True, blank=True)
@@ -132,8 +132,8 @@ class RestaurantCategory(models.Model):
     name = models.CharField(max_length=250)
 
     class Meta:
-        verbose_name = "Категория"
-        verbose_name_plural = "Категории"
+        verbose_name = "Категория  Ресторана"
+        verbose_name_plural = "Категории Ресторана"
 
     def str(self):
         return f"{self.name}"

@@ -16,7 +16,7 @@ from datetime import datetime
 from .filters import RoomsFilter
 
 # from forms import ContactForm
-login_required
+@login_required
 def index(request):
     rooms=Rooms.objects.all()
     categories=Category.objects.all()
@@ -102,7 +102,7 @@ def room_details(request, room_pk):
 
 
             messages.info(request, "Комната успешно забронированна! Ждём вашего приезда!")
-            return render(request, "room-details.html", {"room":room, "form": form, "room_price":room_price})
+            return render(request, "room-details.html", {"room":room, "form": form, "room_price":room_price, 'comments':comments,"date":date, 'rating': rating})
                 
     return render(request, "room-details.html", {"room":room, "form": form,'comments':comments,"date":date, 'rating': rating})
 
@@ -137,7 +137,7 @@ def about_us(request):
 
     
 
-login_required
+@login_required
 def contact(request):
     if request.method == "POST":
         form = ContactForm(request.POST)
@@ -159,7 +159,7 @@ def room_comment(request, room_pk):
         if form.is_valid():
             comment = form.save(commit=False)
             comment.author = request.user
-            comment.room = room
+            comment.room_id = room
             comment.save()
             return redirect("room_details", room_pk=room.pk)
         return render(request, 'room-details.html', {'form': form, 'room': room})
@@ -176,12 +176,13 @@ def answer_comment(request, comment_id):
             comment = form.save(commit=False)
             comment.author = request.user
             comment.parent = parent_comment
-            comment.post_id = parent_comment.post_id
+            comment.room_id = parent_comment.room_id
             comment.save()
-            return redirect(request.META.get('HTTP_REFERER'))
+            return redirect(request.META.get('HTTP_REFERER', '/'))
+        messages.error(request=request, message=form.errors)
+    return redirect("room_details", room_pk=comment.room.pk)
     
-    form = AnswerCommentForm()
-    return render(request, "room-details.html", {"form": form, "parent_comment": parent_comment})
+    
 
 
 @login_required
@@ -207,10 +208,10 @@ def delete_comment(request, comment_pk):
 
 #     return render(request, 'base.html', {'rooms': rooms})
 
-
+@login_required
 def employees(request):
     employees=Employees.objects.all()
 
 
-    return render(request, "employees.html", {"eployees":employees})
+    return render(request, "employees.html", {"employees":employees})
 

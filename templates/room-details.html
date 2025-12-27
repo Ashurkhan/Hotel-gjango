@@ -85,6 +85,7 @@
         
                         </div>
                     </div>
+                
                
                     {% for comment in comments %}
                     <div class="single-comment-item second-comment ">
@@ -95,7 +96,6 @@
                             <span>{{comment.created_at}}</span>
                             <h5>{{comment.author}}</h5>
                             <p>{{comment.text}}</p>
-                            <a href="#" class="comment-btn">Like</a>
                             <a class="dropdown-item" href="{% url 'delete_comment' comment_pk=comment.pk %}">
                                 <!-- Download SVG icon from http://tabler-icons.io/i/settings -->
                                 <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-trash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -108,26 +108,44 @@
                                 </svg>
                                 Удалить комментарий
                               </a>
+
                             {% for subcomment in comment.sybcommnets.all %}
+
+                                {% if request.user.is_authenticated %}
                                 <div class="single-comment-item second-comment ">
                                 <div class="sc-author">
                                     <img src="{{subcomment.author.avatar.url}}" alt="">
                                 </div>
                                 <div class="sc-text">
-                                    <span>{{subcomment.parent.text}}</span>
                                     <span>{{subcomment.created_at}}</span>
                                     <h5>{{subcomment.author}}</h5>
+                                    <span>{{subcomment.parent.text}}</span>
                                     <p>{{subcomment.text}}</p>
-                                    <a href="#" class="comment-btn">Like</a>
+
+                                    <a class="dropdown-item" href="{% url 'delete_comment' comment_pk=comment.pk %}">
+                                        <!-- Download SVG icon from http://tabler-icons.io/i/settings -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-trash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                                          <path d="M4 7l16 0"></path>
+                                          <path d="M10 11l0 6"></path>
+                                          <path d="M14 11l0 6"></path>
+                                          <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"></path>
+                                          <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"></path>
+                                        </svg>
+                                        Удалить комментарий
+                                      </a>
                                 </div>
 
+                                {% endif %}
                             {% endfor %}
+                            
                             <form action="{% url 'answer_comment' comment_id=comment.pk %}" method="post" class="comment-form">
                                 {% csrf_token %}                                    
                                 <div class="row">
                                     <div class="col-lg-12 text-center">
                                         <textarea placeholder="Answer..." name="text"></textarea>
                                         <button type="submit" class="site-btn">Answer comment</button>
+                                        
                                     </div>
                                 </div>
                             </form>
@@ -160,49 +178,49 @@
                         </form>
                     </div>
                 </div>
-                <div class="col-lg-4">
-                    <div class="room-booking">
-                        <h3>Your Reservation</h3>
-                        today-{{date}}
-                        {% if messages %}
-                            {% for message in messages %}
-                            <h4>{{message}}</h4>
-                            {% endfor %}
-                        {% endif %}
-                        <form method="post">
-                            {% csrf_token %}
-                            <div class="check-date">
-                                <label for="date-in">Check In:</label>
-                                <input type="text" class="date-input" id="date-in" name="check_in">
-                                <i class="icon_calendar"></i>
-                            </div>
-                            <div  class="check-date">
-                                <label for="date-out">Check Out:</label>
-                                <input type="text" class="date-input" id="date-out" name="check_out">
-                                <i class="icon_calendar"></i>
-                            </div>
-                            <div class="select-option">
-                                <label for="guest">Adults:</label>
-                                <select id="guest" name="adult">
-                                    {% for i in "123" %}
-                                    <option value="{{i}}" name="adult">{{i}} Adults</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                            <div class="select-option">
-                                <label for="guest">Children:</label>
-                                <select id="guest" name="children">
-                                    {% for i in "0123" %}
-                                    <option value="{{i}}" name="children">{{i}} Children</option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-                            {{form.check_in.errors}}
-                            <button type="submit">Check Availability</button>
-                        </form>
-                        price -{{room_price}}
-
-                    </div>
+                
+                
+            <div class="col-lg-4">
+                <div class="room-booking">
+                    <h3>Your Reservation</h3>
+                    today-{{date}}
+                    {% if messages %}
+                        {% for message in messages %}
+                        <h4>{{message}}</h4>
+                        {% endfor %}
+                    {% endif %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="check-date">
+                            <label for="date-in">Check In:</label>
+                            <input type="text" class="date-input" id="date-in" name="check_in">
+                            <i class="icon_calendar"></i>
+                        </div>
+                        <div  class="check-date">
+                            <label for="date-out">Check Out:</label>
+                            <input type="text" class="date-input" id="date-out" name="check_out">
+                            <i class="icon_calendar"></i>
+                        </div>
+                        <div class="select-option">
+                            <label for="guest">Adults:</label>
+                            <select id="guest" name="adult">
+                                {% for i in "123" %}
+                                <option value="{{i}}" name="adult">{{i}} Adults</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="select-option">
+                            <label for="guest">Children:</label>
+                            <select id="guest" name="children">
+                                {% for i in "0123" %}
+                                <option value="{{i}}" name="children">{{i}} Children</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        {{form.check_in.errors}}
+                        <button type="submit">Check Availability</button>
+                    </form>
+                    price -{{room_price}}
                 </div>
             </div>
         </div>

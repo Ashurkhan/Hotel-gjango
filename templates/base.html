@@ -164,9 +164,9 @@
                                     <li class="active"><a href="{% url 'page' %}">Home</a></li>
                                     <li><a href="{% url 'all_rooms' %}">Rooms</a></li>
                                     <li><a href="{% url 'about_us' %}">About Us</a></li>
-                                    <li><a href="./pages.html">Pages</a>
+                                    <li><a href="{% url 'page' %}">Pages</a>
                                         <ul class="dropdown">
-                                            <li><a href="">Booking Restaurant</a></li>
+                                            <!-- <li><a href="">Booking Restaurant</a></li> -->
                                             <li><a href="{% url 'employees' %}">Employees</a></li>
                                         </ul>
                                     </li>
@@ -235,16 +235,7 @@
                                 </ul>
                             </div>
                         </div>
-                        <div class="col-lg-3 offset-lg-1">
-                            <div class="ft-newslatter">
-                                <h6>New latest</h6>
-                                <p>Get the latest updates and offers.</p>
-                                <form action="#" class="fn-form">
-                                    <input type="text" placeholder="Email">
-                                    <button type="submit"><i class="fa fa-send"></i></button>
-                                </form>
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
             </div>

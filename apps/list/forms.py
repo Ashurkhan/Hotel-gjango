@@ -25,7 +25,7 @@ class ContactForm(forms.ModelForm):
             "name": forms.TextInput(attrs={"placeholder":"Your username"}),
             "email":forms.EmailInput(attrs={"placeholder":"Your email"}),
             "message":forms.TextInput(attrs={"placeholder":"Message"}),
-            "phone":forms.TextInput(attrs={"placeholder":"Your phone"})
+            "phone":forms.TextInput(attrs={"placeholder":"Your phone  "})
         }
 
 

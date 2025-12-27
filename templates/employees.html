@@ -1,25 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Sona Template">
+    <meta name="keywords" content="Sona, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Sona | Template</title>
+        
+
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Cabin:400,500,600,700&display=swap" rel="stylesheet">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/elegant-icons.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/nice-select.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/jquery-ui.min.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/slicknav.min.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" type="text/css">
+    <link rel="stylesheet" href="{% static 'css/dark-theme.css' %}" type="text/css" class="dark-theme">
+    <link rel="stylesheet" href="{% static 'css/light-theme.css' %}" type="text/css" class="light-theme">
+    <link rel="stylesheet" href="{% static 'css/employees.css' %}">
+
+    <!-- Подключение jQuery (если еще не подключено) -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+    <!-- Подключение вашего JavaScript файла -->
+    <script src="{% static 'js/employees.js' %}"></script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+<body>
+    <!-- Page Preloder -->
+   <div id="preloder">
+       <div class="loader"></div>
+   </div>
+
+   <!-- Offcanvas Menu Section Begin -->
+   <div class="offcanvas-menu-overlay"></div>
+   <div class="canvas-open">
+       <i class="icon_menu"></i>
+   </div>
+   <div class="offcanvas-menu-wrapper">
+       <div class="canvas-close">
+           <i class="icon_close"></i>
+       </div>
+       <div class="search-icon  search-switch">
+           <i class="icon_search"></i>
+       </div>
+       <div class="header-configure-area">
+           <div class="language-option">
+               <img src="{% static 'img/flag.jpg ' %}" alt="">
+               <span>EN <i class="fa fa-angle-down"></i></span>
+               <div class="flag-dropdown">
+                   <ul>
+                       <li><a href="#">Zi</a></li>
+                       <li><a href="#">Fr</a></li>
+                   </ul>
+               </div>
+           </div>
+           <a href="#" class="bk-btn">Booking Now</a>
+       </div>
+       <nav class="mainmenu mobile-menu">
+           <ul>
+               <li class="active"><a href="">Home</a></li>
+               <li><a href="./rooms.html">Rooms</a></li>
+               <li><a href="./about-us.html">About Us</a></li>
+               <li class="dropdown">
+                   <a href="./pages.html">Pages</a>
+                   <ul>
+                       <li><a href="./room-details.html">Room Details</a></li>
+                       <li><a href="#">Deluxe Room</a></li>
+                       <li><a href="#">Family Room</a></li>
+                       <li><a href="#">Premium Room</a></li>
+                   </ul>
+               </li>
+               <li><a href="./blog.html">News</a></li>
+           </ul>
+           
+           
+       </nav>
+       <div id="mobile-menu-wrap"></div>
+       <div class="top-social">
+           <a href="#"><i class="fa fa-facebook"></i></a>
+           <a href="#"><i class="fa fa-twitter"></i></a>
+           <a href="#"><i class="fa fa-tripadvisor"></i></a>
+           <a href="#"><i class="fa fa-instagram"></i></a>
+       </div>
+       <ul class="top-widget">
+           <li><i class="fa fa-phone"></i> (12) 345 67890</li>
+           <li><i class="fa fa-envelope"></i> info.colorlib@gmail.com</li>
+       </ul>
+   </div>
+   <!-- Offcanvas Menu Section End -->
+
+   <!-- Header Section Begin -->
+   
+   <header class="header-section">
+       <div class="top-nav">
+           <div class="container">
+               <div class="row">
+                   <div class="col-lg-6">
+                       <ul class="tn-left">
+                           <li><i class="fa fa-phone"></i>{{site_contacts.phone}}</li>
+                           <li><i class="fa fa-envelope"></i>{{site_contacts.email}}</li>
+                       </ul>
+                   </div>
+                   <div class="col-lg-6">
+                       <div class="tn-right">
+                           <div class="top-social">
+                               <a href="{{site_contacts.facebook_link}}"><i class="fa fa-facebook"></i></a>
+                               <a href="{{site_contacts.twiter_link}}"><i class="fa fa-twitter"></i></a>
+                               <a href="https://www.instagram.com/itrun_kg/"><i class="fa fa-instagram"></i></a>
+                                <a href="https://web.telegram.org/k/#@SonaHotelBot"><svg x="0px" y="0px" width="33.33" height="33.33" viewBox="0 0 64 64">
+                                   <path d="M 32 10 C 19.85 10 10 19.85 10 32 C 10 44.15 19.85 54 32 54 C 44.15 54 54 44.15 54 32 C 54 19.85 44.15 10 32 10 z M 32 14 C 41.941 14 50 22.059 50 32 C 50 41.941 41.941 50 32 50 C 22.059 50 14 41.941 14 32 C 14 22.059 22.059 14 32 14 z M 41.041016 23.337891 C 40.533078 23.279297 39.894891 23.418531 39.181641 23.675781 C 37.878641 24.145781 21.223719 31.217953 20.261719 31.626953 C 19.350719 32.014953 18.487328 32.437828 18.486328 33.048828 C 18.486328 33.478828 18.741312 33.721656 19.445312 33.972656 C 20.177313 34.234656 22.023281 34.79275 23.113281 35.09375 C 24.163281 35.38275 25.357344 35.130844 26.027344 34.714844 C 26.736344 34.273844 34.928625 28.7925 35.515625 28.3125 C 36.102625 27.8325 36.571797 28.448688 36.091797 28.929688 C 35.611797 29.410688 29.988094 34.865094 29.246094 35.621094 C 28.346094 36.539094 28.985844 37.490094 29.589844 37.871094 C 30.278844 38.306094 35.239328 41.632016 35.986328 42.166016 C 36.733328 42.700016 37.489594 42.941406 38.183594 42.941406 C 38.877594 42.941406 39.242891 42.026797 39.587891 40.966797 C 39.992891 39.725797 41.890047 27.352062 42.123047 24.914062 C 42.194047 24.175062 41.960906 23.683844 41.503906 23.464844 C 41.365656 23.398594 41.210328 23.357422 41.041016 23.337891 z"></path>
+                                   </svg>
+                                </a>
+                           </div>
+                           <a href="{% url 'all_rooms' %}" class="bk-btn">Booking Now</a>
+                           {% if request.user.is_authenticated %}
+                           <div class="language-option">
+                               <img src="{{request.user.avatar.url}}" alt="">
+                               <span>{{request.user.username}} <i class="fa fa-angle-down"></i></span>
+                               <div class="flag-dropdown">
+                                   <ul>
+                                       <li><a href="{% url 'profile' %}">Update profile</a></li>
+                                       <li><a href="{% url 'logout' %}">Logout</a></li>
+                                   </ul>
+                               </div>
+                           </div>
+                           {% else %}
+                           <div class="language-option">
+                               <span> <a href="{% url 'register' %}">Register</a> <i class="fa fa-angle-down"></i></span>
+                           </div>
+                           {% endif %}
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </div>
+       <div class="menu-item">
+           <div class="container">
+               <div class="row">
+                   <div class="col-lg-2">
+                       <div class="logo">
+                           <a href="./index.html">
+                               <img src="{% static 'img/logo.png' %}" alt="">
+                           </a>
+                       </div>  
+                   </div>
+                   
+                   <div class="col-lg-10">
+                       <div class="nav-menu">
+                          
+                           <nav class="mainmenu">
+                               <ul>
+                                   <li class="active"><a href="{% url 'page' %}">Home</a></li>
+                                   <li><a href="{% url 'all_rooms' %}">Rooms</a></li>
+                                   <li><a href="{% url 'about_us' %}">About Us</a></li>
+                                   <li><a href="./pages.html">Pages</a>
+                                       <ul class="dropdown">
+                                           <li><a href="">Booking Restaurant</a></li>
+                                           <li><a href="{% url 'employees' %}">Employees</a></li>
+                                       </ul>
+                                   </li>
+                                   <li><a href="{% url 'post' %}">News</a></li>
+                                   <li><a href="{% url 'contact' %}">Contact</a></li>
+                                   <button id="theme-toggle-button" class="btn btn-dark">
+                                       <i class="bi bi-moon-fill"></i>                                    
+                                   </button> 
+                               </ul>
+                               
+                               
+                           </nav>
+
+                           <!-- <form action="{% url 'all_rooms' %}">
+                               <div class="nav-right search-switch">
+                                   <input type="text" class="form-control" placeholder="Search…" aria-label="Search in website" name="search">
+                                   
+                                   {% for room in rooms  %}
+                                       <input class="form-check-input" type="checkbox" value="{{price}}">
+                                       
+
+                                   {% endfor %}
+-->
+
+
+
+               
+
+                       </div>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </header>
+
+
+
 <section class="team section-padding">
     <div class="container">
         <div class="row">
+            {% for emp in employees %}
             <div class="col-md-4">
                 <div class="item">
-                    <div class="img"> <img src="img/team/4.jpg" alt=""> </div>
+                    <div class="img"> <img src="{{emp.avatar.url}}" alt=""> </div>
                     <div class="info">
-                        <h6>Valentina Karla</h6>
-                        <p>General Manager</p>
+                        <h6>{{emp.full_name}}</h6>
+                        <p>{{emp.post}}</p>
                         <div class="social valign">
                             <div class="full-width"> 
                                <a href="#"><i class="ti-instagram"></i></a> 
                                <a href="#"><i class="ti-twitter"></i></a> 
                                <a href="#"><i class="ti-facebook"></i></a> 
                                <a href="#"><i class="ti-pinterest"></i></a>
-                               <p>valentina@hotel.com</p>
+                               <p>{{emp.email}}</p>
                             </div>
                         </div>
                     </div>
                 </div>
+                
             </div>
-            <div class="col-md-4">
+            
+            {% endfor %}
+            <!-- <div class="col-md-4">
                 <div class="item">
                     <div class="img"> 
                     <img src="img/team/1.jpg" alt=""> </div>
@@ -114,4 +327,107 @@
             </div>
         </div>
     </div>
-</section>
+</section> -->
+
+<footer class="footer-section">
+    <div class="container">
+        <div class="footer-text">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="ft-about">
+                        <div class="logo">
+                            <a href="#">
+                                <img src="{% static 'img/footer-logo.png' %}" alt="">
+                            </a>
+                        </div>
+                        <p>We inspire and reach millions of travelers<br /> across 90 local websites</p>
+                        <div class="fa-social">
+                            <a href="{{site_contacts.facebook_link}}"><i class="fa fa-facebook"></i></a>
+                            <a href="{{site_contacts.twiter_link}}"><i class="fa fa-twitter"></i></a>
+                            <a href="{{site_contacts.instagram_link}}"><i class="fa fa-instagram"></i></a>
+                            <a href="{{site_contacts.youtube_link}}"><i class="fa fa-youtube-play"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 offset-lg-1">
+                    <div class="ft-contact">
+                        <h6>Contact Us</h6>
+                        <ul>
+                            <li>{{site_contacts.phone}}</li>
+                            <li>{{site_contacts.email}}</li>
+                            <li>{{site_contacts.address}}</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 offset-lg-1">
+                    <div class="ft-newslatter">
+                        <h6>New latest</h6>
+                        <p>Get the latest updates and offers.</p>
+                        <form action="#" class="fn-form">
+                            <input type="text" placeholder="Email">
+                            <button type="submit"><i class="fa fa-send"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copyright-option">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-7">
+                    <ul>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Terms of use</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Environmental Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-5">
+                    <div class="co-text"><p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
+<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- Footer Section End -->
+
+<!-- Search model Begin -->
+<div class="search-model">
+    <div class="h-100 d-flex align-items-center justify-content-center">
+        <div class="search-close-switch"><i class="icon_close"></i></div>
+        <form class="search-model-form">
+            <input type="text" id="search-input" placeholder="Search here.....">
+        </form>
+    </div>
+</div>
+<!-- Search model end -->
+
+<!-- Js Plugins -->
+<script src="{% static 'staticfiles/js/jquery-3.3.1.min.js' %}"></script>
+<script src="{% static 'staticfiles/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'staticfiles/js/jquery.magnific-popup.min.js' %}"></script>
+<script src="{% static 'staticfiles/js/jquery.nice-select.min.js' %}"></script>
+<script src="{% static 'staticfiles/js/jquery-ui.min.js' %}"></script>
+<script src="{% static 'staticfiles/js/jquery.slicknav.js' %}"></script>
+<script src="{% static 'staticfiles/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'staticfiles/js/main.js' %}"></script>
+<script>
+    const themeToggleButton = document.getElementById('theme-toggle-button');
+    const body = document.body;
+
+    themeToggleButton.addEventListener('click', () => {
+        if (body.classList.contains('dark-theme')) {
+            body.classList.remove('dark-theme');
+            body.classList.add('light-theme');
+        } else {
+            body.classList.remove('light-theme');
+            body.classList.add('dark-theme');
+        }
+    });
+</script>        
+</body>
+
+</html>

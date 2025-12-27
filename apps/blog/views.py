@@ -3,6 +3,9 @@ from django.contrib.auth.decorators import login_required
 
 from .models import Post , CommentPost
 from .forms import CommentForm , AnswerCommentForm
+
+
+@login_required
 def blog(request):
     posts=Post.objects.all()
     context={
